@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caitriona & Steven's Wedding Website</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#f2f7f4',
+                            100: '#e1ede7',
+                            200: '#ccdcd2',
+                            800: '#1b4332',
+                            900: '#081c15',
+                            950: '#040d0a',
+                        },
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf4e6',
+                            200: '#f6e5c1',
+                            500: '#c5a059',
+                            600: '#b08a47',
+                            700: '#947035',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom parallax and styled backgrounds reflecting Rivervale Barn oak themes */
+        .hero-bg {
+            background-image: linear-gradient(rgba(4, 13, 10, 0.65), rgba(8, 28, 21, 0.85)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        .section-divider-bg {
+            background-image: linear-gradient(rgba(8, 28, 21, 0.85), rgba(4, 13, 10, 0.9)), url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        .rsvp-bg {
+            background-image: linear-gradient(rgba(8, 28, 21, 0.92), rgba(4, 13, 10, 0.95)), url('https://images.unsplash.com/photo-1507504038482-762103743ec5?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom scrollbar for premium touch */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b08a47;
+        }
+        .animate-spin-slow {
+            animation: spin 12s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-gold-200 selection:text-emerald-900">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Branding -->
+                <a href="#hero" class="flex flex-col">
+                    <span class="font-serif text-2xl tracking-widest text-emerald-800 font-semibold">C & S</span>
+                    <span class="text-[10px] tracking-[0.25em] text-gold-600 uppercase font-bold">March 25, 2027</span>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#schedule" class="text-stone-600 hover:text-emerald-800 font-medium tracking-wide transition-colors">Schedule</a>
+                    <a href="#venue" class="text-stone-600 hover:text-emerald-800 font-medium tracking-wide transition-colors">The Barn & Travel</a>
+                    <a href="#registry" class="text-stone-600 hover:text-emerald-800 font-medium tracking-wide transition-colors">Registry</a>
+                    <a href="#faq" class="text-stone-600 hover:text-emerald-800 font-medium tracking-wide transition-colors">FAQs</a>
+                    <a href="#rsvp" class="bg-emerald-800 text-white hover:bg-emerald-900 px-5 py-2.5 rounded-full font-medium tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5">RSVP</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-emerald-800 focus:outline-none p-2" aria-label="Toggle navigation menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-50 border-t border-stone-200 px-4 pt-4 pb-6 space-y-3 shadow-inner">
+            <a href="#schedule" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition-colors">Schedule</a>
+            <a href="#venue" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition-colors">The Barn & Travel</a>
+            <a href="#registry" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition-colors">Registry</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-stone-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium transition-colors">FAQs</a>
+            <a href="#rsvp" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-lg bg-emerald-800 text-white text-center font-semibold tracking-wider transition-colors shadow-md">RSVP NOW</a>
+        </div>
+    </header>
+
+    <!-- Hero / Welcome Section with Custom Oak Barn Background -->
+    <section id="hero" class="hero-bg min-h-[calc(100vh-80px)] flex flex-col items-center justify-center text-center text-white px-4 relative">
+        <div class="max-w-3xl mx-auto space-y-6 md:space-y-8 animate-fade-in z-10 py-12">
+            <span class="text-gold-500 uppercase tracking-[0.3em] text-xs font-bold bg-emerald-950/40 px-4 py-1.5 rounded-full border border-gold-500/20 backdrop-blur-sm">We're getting married!</span>
+            
+            <h1 class="font-serif text-5xl md:text-8xl font-normal leading-tight tracking-wide drop-shadow-sm">
+                Caitriona <span class="font-serif italic text-gold-500">&</span> Steven
+            </h1>
+            
+            <div class="w-24 h-[1px] bg-gold-500 mx-auto"></div>
+            
+            <p class="font-serif text-xl md:text-2xl text-stone-200 tracking-wider">
+                Thursday, March 25, 2027 • Rivervale Barn, Yateley
+            </p>
+
+            <!-- Countdown Timer Component -->
+            <div class="bg-emerald-950/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 max-w-xl mx-auto grid grid-cols-4 gap-4 md:gap-6 mt-4 shadow-xl">
+                <div class="flex flex-col justify-center">
+                    <span id="countdown-days" class="text-3xl md:text-4xl font-semibold font-serif text-gold-200">00</span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-300 mt-1 font-semibold">Days</span>
+                </div>
+                <div class="flex flex-col justify-center border-l border-white/10">
+                    <span id="countdown-hours" class="text-3xl md:text-4xl font-semibold font-serif text-gold-200">00</span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-300 mt-1 font-semibold">Hours</span>
+                </div>
+                <div class="flex flex-col justify-center border-l border-white/10">
+                    <span id="countdown-minutes" class="text-3xl md:text-4xl font-semibold font-serif text-gold-200">00</span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-300 mt-1 font-semibold">Mins</span>
+                </div>
+                <div class="flex flex-col justify-center border-l border-white/10">
+                    <span id="countdown-seconds" class="text-3xl md:text-4xl font-semibold font-serif text-gold-200">00</span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-300 mt-1 font-semibold">Secs</span>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#rsvp" class="bg-gold-500 hover:bg-gold-600 text-white px-8 py-3.5 rounded-full font-semibold tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg">
+                    RSVP ONLINE
+                </a>
+                <a href="#venue" class="bg-white/15 hover:bg-white/25 border border-white/40 text-white px-8 py-3.5 rounded-full font-semibold tracking-wider transition-all backdrop-blur-sm">
+                    VIEW THE VENUE
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#schedule" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-white transition-colors animate-bounce flex flex-col items-center">
+            <span class="text-xs tracking-[0.15em] mb-2 uppercase font-medium">Discover More</span>
+            <i class="fa-solid fa-chevron-down text-lg"></i>
+        </a>
+    </section>
+
+    <!-- Welcome / Our Story Intro -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 text-gold-500 mb-4 text-lg">
+                <i class="fa-solid fa-leaf"></i>
+                <i class="fa-solid fa-heart"></i>
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h2 class="font-serif text-3xl md:text-4xl text-emerald-800 mb-6">Welcome to our celebration!</h2>
+            <p class="text-stone-600 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+                We are so incredibly excited to celebrate our wedding at the breathtaking **Rivervale Barn**. We have created this website to host all our wedding details, day schedule, local travel tips, and to collect digital RSVP responses.
+            </p>
+            <p class="font-serif italic text-gold-600 text-2xl">We can't wait to see you in Yateley!</p>
+        </div>
+    </section>
+
+    <!-- Schedule & Timeline Section -->
+    <section id="schedule" class="py-20 bg-stone-100 border-t border-b border-stone-200/50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-gold-600 uppercase tracking-widest text-xs font-bold">The Itinerary</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-emerald-800 mt-2">Wedding Schedule</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-500 mt-4 text-sm md:text-base">Please find the outline of events for Thursday, March 25, 2027 below.</p>
+            </div>
+
+            <!-- Interactive Timeline Layout -->
+            <div class="relative wrap overflow-hidden">
+                <!-- Center Line for Large Screens -->
+                <div class="border-2-2 absolute border-opacity-20 border-emerald-800 h-full left-1/2 -translate-x-1/2 hidden md:block"></div>
+                
+                <!-- Left Line for Mobile Screens -->
+                <div class="border-r border-emerald-800/20 absolute h-full left-4 md:hidden"></div>
+
+                <!-- Step 1: Ceremony -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline md:flex-row-reverse">
+                    <div class="order-1 w-5/12 hidden md:block"></div>
+                    <div class="z-20 flex items-center order-1 bg-emerald-800 text-white w-9 h-9 md:w-11 md:h-11 rounded-full shadow-lg border border-gold-200 justify-center ml-0 md:ml-0 transform -translate-x-1/2 md:-translate-x-0 absolute md:relative left-4 md:left-auto">
+                        <i class="fa-solid fa-ring text-xs md:text-sm"></i>
+                    </div>
+                    <div class="order-1 bg-white rounded-2xl shadow-sm border border-stone-200/50 w-full md:w-5/12 p-6 ml-10 md:ml-0 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-gold-100 text-gold-700 text-xs px-3 py-1 rounded-full font-semibold">1:30 PM</span>
+                            <span class="text-stone-400 text-xs flex items-center"><i class="fa-solid fa-location-dot mr-1 text-emerald-800"></i> Ceremony Barn</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 mt-3 font-semibold">The Ceremony</h3>
+                        <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                            Guests should arrive by 1:00 PM. Our marriage service will commence promptly at 1:30 PM inside the grand, sunlit oak beams of the **Ceremony Barn**.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Drinks Reception -->
+                <div class="mb-12 flex justify-between items-center w-full left-timeline">
+                    <div class="order-1 w-5/12 hidden md:block"></div>
+                    <div class="z-20 flex items-center order-1 bg-emerald-800 text-white w-9 h-9 md:w-11 md:h-11 rounded-full shadow-lg border border-gold-200 justify-center ml-0 md:ml-0 transform -translate-x-1/2 md:-translate-x-0 absolute md:relative left-4 md:left-auto">
+                        <i class="fa-solid fa-champagne-glasses text-xs md:text-sm"></i>
+                    </div>
+                    <div class="order-1 bg-white rounded-2xl shadow-sm border border-stone-200/50 w-full md:w-5/12 p-6 ml-10 md:ml-0 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-gold-100 text-gold-700 text-xs px-3 py-1 rounded-full font-semibold">3:00 PM</span>
+                            <span class="text-stone-400 text-xs flex items-center"><i class="fa-solid fa-location-dot mr-1 text-emerald-800"></i> The Courtyard</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 mt-3 font-semibold">Drinks & Canapés</h3>
+                        <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                            Mingle, sip champagne, and snack on exquisite canapés in the beautiful Mediterranean Courtyard and along the river banks while we escape for garden portraits.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Banquet -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline md:flex-row-reverse">
+                    <div class="order-1 w-5/12 hidden md:block"></div>
+                    <div class="z-20 flex items-center order-1 bg-emerald-800 text-white w-9 h-9 md:w-11 md:h-11 rounded-full shadow-lg border border-gold-200 justify-center ml-0 md:ml-0 transform -translate-x-1/2 md:-translate-x-0 absolute md:relative left-4 md:left-auto">
+                        <i class="fa-solid fa-utensils text-xs md:text-sm"></i>
+                    </div>
+                    <div class="order-1 bg-white rounded-2xl shadow-sm border border-stone-200/50 w-full md:w-5/12 p-6 ml-10 md:ml-0 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-gold-100 text-gold-700 text-xs px-3 py-1 rounded-full font-semibold">5:00 PM</span>
+                            <span class="text-stone-400 text-xs flex items-center"><i class="fa-solid fa-location-dot mr-1 text-emerald-800"></i> Dining Barn</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 mt-3 font-semibold">The Wedding Breakfast</h3>
+                        <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                            Join us in the high-ceilinged **Dining Barn** for a seated 3-course banquet, followed by heartfelt toasts, speeches, and the cutting of the cake.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4: First Dance & Evening -->
+                <div class="mb-12 flex justify-between items-center w-full left-timeline">
+                    <div class="order-1 w-5/12 hidden md:block"></div>
+                    <div class="z-20 flex items-center order-1 bg-emerald-800 text-white w-9 h-9 md:w-11 md:h-11 rounded-full shadow-lg border border-gold-200 justify-center ml-0 md:ml-0 transform -translate-x-1/2 md:-translate-x-0 absolute md:relative left-4 md:left-auto">
+                        <i class="fa-solid fa-music text-xs md:text-sm"></i>
+                    </div>
+                    <div class="order-1 bg-white rounded-2xl shadow-sm border border-stone-200/50 w-full md:w-5/12 p-6 ml-10 md:ml-0 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-gold-100 text-gold-700 text-xs px-3 py-1 rounded-full font-semibold">7:30 PM</span>
+                            <span class="text-stone-400 text-xs flex items-center"><i class="fa-solid fa-location-dot mr-1 text-emerald-800"></i> Reception Area</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 mt-3 font-semibold">First Dance & Party</h3>
+                        <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+                            Time to hit the dancefloor! Handcrafted wood-fired pizzas, live band sets, and an open bar to celebrate late into the night. Carriages at 12:00 AM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beautiful Visual Guide Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-gold-600 uppercase tracking-widest text-xs font-bold">Aesthetic & Direction</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-emerald-800 mt-2">Exploring the Barn</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-500 mt-4 text-sm leading-relaxed">
+                    Rivervale Barn is purpose-built to flow effortlessly. Here is an early visual glimpse of the spectacular oak spaces where we will spend our day:
+                </p>
+            </div>
+
+            <!-- Rivervale Barn Visual Highlights Deck -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Ceremony Barn -->
+                <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&q=80&w=800" alt="Exposed oak wood wedding ceremony space" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/e1ede7/1b4332?text=The+Ceremony+Barn'">
+                        <div class="absolute bottom-4 left-4 bg-emerald-950/80 backdrop-blur-sm text-gold-200 text-[11px] uppercase tracking-wider font-bold py-1 px-3 rounded-full">
+                            Where we say "I Do"
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl text-emerald-800 font-bold">The Ceremony Barn</h4>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            Brimming with high vaulted ceilings, grand cathedral windows looking out over the manicured gardens, and majestic solid-oak framing.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Courtyard & Gardens -->
+                <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1545232979-8bf34eb9757b?auto=format&fit=crop&q=80&w=800" alt="Beautiful sunlit outdoor wedding courtyard gardens" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/e1ede7/1b4332?text=Courtyard+and+Gardens'">
+                        <div class="absolute bottom-4 left-4 bg-emerald-950/80 backdrop-blur-sm text-gold-200 text-[11px] uppercase tracking-wider font-bold py-1 px-3 rounded-full">
+                            Sip & Congratulate
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl text-emerald-800 font-bold">The Courtyard & Gardens</h4>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            A Mediterranean-style courtyard featuring private stone pathways, tranquil waterfalls, and stunning views of the surrounding River Blackwater.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Dining Barn -->
+                <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200/60 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" alt="Elegant fairy light decorated barn dining setup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/e1ede7/1b4332?text=The+Dining+Barn'">
+                        <div class="absolute bottom-4 left-4 bg-emerald-950/80 backdrop-blur-sm text-gold-200 text-[11px] uppercase tracking-wider font-bold py-1 px-3 rounded-full">
+                            Banquet & Dance
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <h4 class="font-serif text-xl text-emerald-800 font-bold">The Dining Barn</h4>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            Adorned with glowing spherical chandeliers, long elegant oak banquet tables, fairy lights, and a stylish direct-access private bar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue & Travel Details Section -->
+    <section id="venue" class="py-20 bg-stone-100 border-t border-b border-stone-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-gold-600 uppercase tracking-widest text-xs font-bold">Directions & Travel</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-emerald-800 mt-2">Venue & Travel</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-500 mt-4 text-sm md:text-base">Everything you need to know about reaching Rivervale Barn and staying over.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Location Info Block (Left Column) -->
+                <div class="lg:col-span-5 space-y-8 flex flex-col justify-between">
+                    <div class="bg-white border border-stone-200/60 p-8 rounded-3xl space-y-6 shadow-sm">
+                        <h3 class="font-serif text-2xl text-emerald-800 flex items-center gap-3">
+                            <i class="fa-solid fa-building-wheat text-gold-600"></i> Rivervale Barn
+                        </h3>
+                        <p class="text-stone-600 leading-relaxed text-sm">
+                            Our ceremony and celebration will both take place under one roof at the idyllic Rivervale Barn, situated on the historic banks of the River Blackwater.
+                        </p>
+                        <div class="space-y-3 pt-3 border-t border-stone-200">
+                            <p class="flex items-start text-stone-700 font-medium text-sm">
+                                <i class="fa-solid fa-location-dot text-gold-500 mt-1 mr-3 w-4 flex-shrink-0"></i>
+                                <span>Mill Farm, Mill Lane, Yateley, Hampshire, GU46 7SS</span>
+                            </p>
+                            <p class="flex items-center text-stone-600 text-sm">
+                                <i class="fa-solid fa-phone text-gold-500 mr-3 w-4 flex-shrink-0"></i>
+                                <span>+44 1252 413232</span>
+                            </p>
+                        </div>
+                        
+                        <!-- Direction CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                            <a href="https://maps.google.com/?q=Rivervale+Barn+Mill+Lane+Yateley+GU46+7SS" target="_blank" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white text-center font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-map-location-dot"></i> Google Maps Directions
+                            </a>
+                            <button onclick="copyToClipboard('Mill Farm, Mill Lane, Yateley, Hampshire, GU46 7SS')" class="flex-1 bg-stone-50 hover:bg-stone-100 border border-stone-300 text-stone-700 text-center font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> Copy Address
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accommodation Options Widget -->
+                    <div class="bg-gold-50/50 border border-gold-200/50 p-8 rounded-3xl space-y-4 shadow-sm">
+                        <h4 class="font-serif text-xl text-emerald-800 font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-hotel text-gold-600"></i> Local Lodging
+                        </h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            For guests traveling from afar, we highly recommend booking rooms at these lovely options early:
+                        </p>
+                        <div class="space-y-5 pt-2">
+                            <div class="border-b border-stone-200/60 pb-4">
+                                <h5 class="font-bold text-stone-800 text-sm flex justify-between">
+                                    <span>The Ely Hotel, Yateley</span>
+                                    <span class="text-xs text-emerald-800 font-semibold">2 Mins Away</span>
+                                </h5>
+                                <p class="text-[11px] text-stone-500 mt-1 mb-3 leading-relaxed">Charming country-pub aesthetic. Highly convenient, cozy rooms situated right down the road from the barn.</p>
+                                <a href="https://www.greenekinginns.co.uk/hotels/ely-hotel-yateley/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 px-4 rounded-xl text-xs tracking-wider transition-all shadow-sm hover:shadow hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Book The Ely Hotel
+                                </a>
+                            </div>
+                            <div class="pt-1">
+                                <h5 class="font-bold text-stone-800 text-sm flex justify-between">
+                                    <span>Travelodge Camberley Central</span>
+                                    <span class="text-xs text-emerald-800 font-semibold">10 Mins Away</span>
+                                </h5>
+                                <p class="text-[11px] text-stone-500 mt-1 mb-3 leading-relaxed">Under 5 miles from the barn. Convenient, modern, budget-friendly lodging close to public transport lines.</p>
+                                <a href="https://www.travelodge.co.uk/hotels/588/Camberley-Central-hotel" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 font-semibold py-2.5 px-4 rounded-xl text-xs tracking-wider transition-all hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Book Travelodge Camberley
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Integration Mock Layout (Right Column) -->
+                <div class="lg:col-span-7 flex flex-col h-full justify-between">
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-3xl overflow-hidden shadow-sm flex-grow min-h-[350px] lg:min-h-full flex flex-col relative">
+                        <!-- Simulated Interactive Map Component -->
+                        <div class="bg-emerald-50 h-full w-full relative flex flex-col items-center justify-center p-6 text-center select-none flex-grow">
+                            <!-- Background Grid lines simulation -->
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#1b4332 1px, transparent 1px); background-size: 24px 24px;"></div>
+                            
+                            <!-- Custom Simulated Map Pin -->
+                            <div class="z-10 animate-bounce relative mb-2">
+                                <i class="fa-solid fa-location-pin text-5xl text-emerald-800 filter drop-shadow-md"></i>
+                                <span class="absolute -top-1 left-1/2 -translate-x-1/2 text-[10px] text-white font-serif bg-emerald-800 py-0.5 px-2 rounded-full whitespace-nowrap shadow font-semibold">Rivervale Barn</span>
+                            </div>
+
+                            <!-- Styled Route lines simulation -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 50 100 Q 200 150 400 300 T 700 450" fill="none" stroke="#1b4332" stroke-width="4" stroke-dasharray="10 6" />
+                            </svg>
+
+                            <div class="z-10 max-w-sm mt-4">
+                                <p class="font-serif text-lg text-emerald-800 font-semibold mb-2">Yateley, Hampshire Border</p>
+                                <p class="text-xs text-stone-600 leading-relaxed bg-white/90 backdrop-blur-sm p-4 rounded-xl border border-stone-100 shadow-sm">
+                                    Situated seamlessly 10 minutes from both M3 (J4a) and M4 (J10). Only 10 minutes from Fleet railway station (fast link from London Waterloo).
+                                </p>
+                            </div>
+
+                            <!-- Map controls mockup -->
+                            <div class="absolute bottom-4 right-4 flex flex-col gap-2 bg-white/95 backdrop-blur shadow-sm p-2 rounded-lg border border-stone-200">
+                                <button class="w-8 h-8 rounded bg-stone-100 text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition-colors flex items-center justify-center font-bold" aria-label="Zoom in">+</button>
+                                <button class="w-8 h-8 rounded bg-stone-100 text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition-colors flex items-center justify-center font-bold" aria-label="Zoom out">-</button>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full border border-stone-200 text-[10px] font-semibold text-stone-600 shadow-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-compass animate-spin-slow text-emerald-800"></i> Interactive Guide Map
+                            </div>
+                        </div>
+
+                        <!-- Local Taxi Numbers Quick Guide -->
+                        <div class="bg-stone-900 text-stone-200 p-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-white/5">
+                            <div class="text-center sm:text-left">
+                                <h4 class="font-semibold text-white text-sm">Need a late taxi?</h4>
+                                <p class="text-[11px] text-stone-400">Taxis are limited in rural areas. Please pre-book!</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="tel:01252613434" class="text-[11px] bg-emerald-800 hover:bg-emerald-700 py-2.5 px-4 rounded-lg font-semibold flex items-center gap-2 text-white transition-colors">
+                                    <i class="fa-solid fa-phone"></i> Hart Taxis (+44 1252 613434)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital RSVP Form Section -->
+    <section id="rsvp" class="py-20 rsvp-bg text-white relative overflow-hidden">
+        <!-- Background accents -->
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+        <div class="absolute -right-32 -bottom-32 w-96 h-96 rounded-full bg-emerald-800/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-gold-500 uppercase tracking-widest text-xs font-bold bg-emerald-950/60 px-4 py-1.5 rounded-full border border-gold-500/20 backdrop-blur-sm inline-block">Join Our Celebration</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white mt-3">Digital RSVP</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-300 mt-4 text-sm md:text-base">Please submit your RSVP response by February 1, 2027.</p>
+            </div>
+
+            <!-- Custom Elegant Tabbed/Step Form Wizard -->
+            <div class="bg-white text-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative border border-gold-200/10">
+                <!-- Multi-step Indicator -->
+                <div class="flex items-center justify-between mb-8 pb-6 border-b border-stone-100">
+                    <div class="flex items-center space-x-2">
+                        <span id="step-dot-1" class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs transition-colors">1</span>
+                        <span class="text-xs font-bold text-stone-600">Details</span>
+                    </div>
+                    <div class="h-[1px] bg-stone-200 flex-grow mx-4"></div>
+                    <div class="flex items-center space-x-2">
+                        <span id="step-dot-2" class="w-8 h-8 rounded-full bg-stone-100 text-stone-500 flex items-center justify-center font-bold text-xs transition-colors">2</span>
+                        <span class="text-xs font-semibold text-stone-400">Preferences</span>
+                    </div>
+                    <div class="h-[1px] bg-stone-200 flex-grow mx-4"></div>
+                    <div class="flex items-center space-x-2">
+                        <span id="step-dot-3" class="w-8 h-8 rounded-full bg-stone-100 text-stone-500 flex items-center justify-center font-bold text-xs transition-colors">3</span>
+                        <span class="text-xs font-semibold text-stone-400">Done</span>
+                    </div>
+                </div>
+
+                <!-- Wizard Step Panels -->
+                <form id="rsvp-wizard" onsubmit="handleFormSubmit(event)">
+                    
+                    <!-- STEP 1 PANEL: Names & RSVP Response -->
+                    <div id="step-panel-1" class="space-y-6">
+                        <h3 class="font-serif text-xl text-emerald-800 font-semibold mb-4">Are you able to attend?</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="first-name" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">First Name</label>
+                                <input type="text" id="first-name" required class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all" placeholder="Enter first name">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Last Name</label>
+                                <input type="text" id="last-name" required class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all" placeholder="Enter last name">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email-address" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Email Address</label>
+                            <input type="email" id="email-address" required class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all" placeholder="name@email.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-3">Attendance Selection</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="border-2 border-stone-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-emerald-800 transition-colors relative" id="attendance-attending-label">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fa-regular fa-circle-check text-2xl text-stone-400" id="icon-attending"></i>
+                                        <div>
+                                            <span class="font-semibold text-stone-800 block text-sm">Joyfully Accept</span>
+                                            <span class="text-stone-400 text-[11px]">Can't wait to celebrate!</span>
+                                        </div>
+                                    </div>
+                                    <input type="radio" name="attendance" value="attending" required class="hidden" onclick="selectAttendance('attending')">
+                                </label>
+                                
+                                <label class="border-2 border-stone-200 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-emerald-800 transition-colors relative" id="attendance-declining-label">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fa-regular fa-circle-xmark text-2xl text-stone-400" id="icon-declining"></i>
+                                        <div>
+                                            <span class="font-semibold text-stone-800 block text-sm">Regretfully Decline</span>
+                                            <span class="text-stone-400 text-[11px]">Will celebrate from afar</span>
+                                        </div>
+                                    </div>
+                                    <input type="radio" name="attendance" value="declining" required class="hidden" onclick="selectAttendance('declining')">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4">
+                            <button type="button" onclick="goToStep(2)" id="btn-next-step" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-3.5 px-8 rounded-full text-sm tracking-wider transition-all shadow hover:-translate-y-0.5">
+                                CONTINUE <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2 PANEL: Food preferences, Song request -->
+                    <div id="step-panel-2" class="space-y-6 hidden">
+                        <div id="declining-notice" class="hidden text-center py-6 bg-stone-50 border border-stone-200 rounded-2xl p-6">
+                            <i class="fa-regular fa-envelope text-4xl text-gold-500 mb-3"></i>
+                            <h4 class="font-serif text-lg text-emerald-800 font-semibold">Thank you for letting us know!</h4>
+                            <p class="text-stone-500 text-sm mt-1">Since you are unable to attend, you can skip dining selections and submit directly.</p>
+                        </div>
+
+                        <div id="attending-preferences" class="space-y-6">
+                            <h3 class="font-serif text-xl text-emerald-800 font-semibold mb-4">Wedding Breakfast Selections</h3>
+
+                            <div>
+                                <label for="meal-choice" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Main Entrée Choice</label>
+                                <select id="meal-choice" class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all bg-white text-stone-700">
+                                    <option value="" disabled selected>Select an option</option>
+                                    <option value="beef">Roasted Sirloin of Beef served with seasonal roots & Yorkshire pudding</option>
+                                    <option value="fish">Baked Sea Bass Fillet with dill, citrus reduction, & crushed potatoes</option>
+                                    <option value="vegan">Spiced Butternut Squash Wellington served with sweet potato purée (VG)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="dietary-needs" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Dietary Requirements / Allergies</label>
+                                <textarea id="dietary-needs" rows="3" class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all text-sm" placeholder="Please specify gluten-free, nut-free, vegan or other requirements..."></textarea>
+                            </div>
+
+                            <div>
+                                <label for="song-request" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Dancefloor Song Request</label>
+                                <input type="text" id="song-request" class="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent transition-all text-sm" placeholder="Song Title & Artist">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between pt-4 border-t border-stone-100">
+                            <button type="button" onclick="goToStep(1)" class="text-stone-500 hover:text-stone-800 font-semibold text-sm transition-colors flex items-center">
+                                <i class="fa-solid fa-arrow-left mr-2"></i> Back
+                            </button>
+                            <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-3.5 px-8 rounded-full text-sm tracking-wider transition-all shadow hover:-translate-y-0.5">
+                                SUBMIT RSVP <i class="fa-solid fa-check ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 PANEL: Thank you screen -->
+                    <div id="step-panel-3" class="space-y-6 text-center py-10 hidden">
+                        <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-800 border-2 border-emerald-800 flex items-center justify-center mx-auto mb-4 animate-scale-up">
+                            <i class="fa-solid fa-heart text-2xl"></i>
+                        </div>
+                        
+                        <h3 class="font-serif text-3xl text-emerald-800 font-semibold">Thank you, <span id="rsvp-confirm-name">Guest</span>!</h3>
+                        <p class="text-stone-500 max-w-md mx-auto leading-relaxed">
+                            Your RSVP has been successfully recorded. We have sent a confirmation receipt over to <span id="rsvp-confirm-email" class="font-semibold text-stone-800"></span>.
+                        </p>
+                        
+                        <div id="rsvp-summary-box" class="bg-stone-50 border border-stone-200 rounded-2xl p-6 text-left max-w-sm mx-auto space-y-2 text-sm mt-6">
+                            <h4 class="font-bold text-stone-700 border-b border-stone-200 pb-2 mb-2">Response Receipt</h4>
+                            <p class="text-stone-600"><span class="font-bold text-stone-800">Attendance:</span> <span id="receipt-attendance">Joyfully Accepting</span></p>
+                            <div id="receipt-meal-container">
+                                <p class="text-stone-600"><span class="font-bold text-stone-800">Meal:</span> <span id="receipt-meal">Beef Sirloin</span></p>
+                                <p class="text-stone-600"><span class="font-bold text-stone-800">Dietary:</span> <span id="receipt-diet">None listed</span></p>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="button" onclick="resetRSVPForm()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 py-2.5 px-6 rounded-full text-xs font-semibold tracking-wide transition-all border border-stone-300">
+                                SUBMIT ANOTHER RSVP
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registry Section -->
+    <section id="registry" class="py-20 bg-stone-50 border-t border-b border-stone-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-xl mx-auto mb-16">
+                <span class="text-gold-600 uppercase tracking-widest text-xs font-bold">Gifts & Registries</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-emerald-800 mt-2">Gift Registry</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-500 mt-4 text-sm md:text-base">Your presence on our day is our absolute favorite gift. However, should you wish to bless us with a token, we have curated these suggestions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Honeymoon Contribution Tile -->
+                <div class="bg-white border border-stone-200/60 p-8 rounded-3xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-gold-100 text-gold-700 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-plane-departure text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 font-bold">Honeymoon Fund</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">
+                            We are planning a beautiful getaway to Tokyo and Osaka following our wedding. Contributions towards experiences and dining are deeply appreciated.
+                        </p>
+                    </div>
+                    <div class="pt-8">
+                        <button onclick="toggleModal('honeymoon-modal')" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all">
+                            CONTRIBUTE SECURELY
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Gift Registry Tile 1 -->
+                <div class="bg-white border border-stone-200/60 p-8 rounded-3xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-gold-100 text-gold-700 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-house-chimney text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 font-bold">The White Company</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">
+                            For home comforts, plush luxury essentials, dinnerware, towels, and decorative pieces to build our new life space together.
+                        </p>
+                    </div>
+                    <div class="pt-8">
+                        <a href="https://thewhitecompany.com" target="_blank" class="block w-full text-center bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all">
+                            BROWSE LIST <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Custom Gift Registry Tile 2 -->
+                <div class="bg-white border border-stone-200/60 p-8 rounded-3xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-gold-100 text-gold-700 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-gift text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-emerald-800 font-bold">John Lewis & Partners</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">
+                            A general household list spanning homeware accessories, kitchen gadgets, and keepsakes to make our home complete.
+                        </p>
+                    </div>
+                    <div class="pt-8">
+                        <a href="https://johnlewis.com" target="_blank" class="block w-full text-center bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all">
+                            BROWSE LIST <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-gold-600 uppercase tracking-widest text-xs font-bold">Got Questions?</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-emerald-800 mt-2">Frequently Asked Questions</h2>
+                <div class="w-16 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+                <p class="text-stone-500 mt-4 text-sm md:text-base">We have answered a few key questions below to help you plan your day.</p>
+            </div>
+
+            <!-- FAQ Component list -->
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden transition-all duration-300" id="faq-card-1">
+                    <button onclick="toggleFAQ(1)" class="w-full text-left p-6 font-semibold text-stone-800 flex items-center justify-between hover:bg-stone-50 transition-colors">
+                        <span class="text-base sm:text-lg">What is the dress code?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-gold-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden border-t border-stone-100 p-6 text-stone-600 text-sm leading-relaxed bg-stone-50/50">
+                        The dress code is <strong>Black Tie Optional</strong>. We welcome suits, tuxedos, and elegant gowns. Feel free to incorporate rich, earthy jewel-tones if you desire!
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden transition-all duration-300" id="faq-card-2">
+                    <button onclick="toggleFAQ(2)" class="w-full text-left p-6 font-semibold text-stone-800 flex items-center justify-between hover:bg-stone-50 transition-colors">
+                        <span class="text-base sm:text-lg">Can I bring a plus-one?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-gold-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden border-t border-stone-100 p-6 text-stone-600 text-sm leading-relaxed bg-stone-50/50">
+                        Due to capacity limitations at our venue, we are only able to accommodate guests explicitly named on your wedding invitation.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden transition-all duration-300" id="faq-card-3">
+                    <button onclick="toggleFAQ(3)" class="w-full text-left p-6 font-semibold text-stone-800 flex items-center justify-between hover:bg-stone-50 transition-colors">
+                        <span class="text-base sm:text-lg">Can we take photos during the ceremony?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-gold-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden border-t border-stone-100 p-6 text-stone-600 text-sm leading-relaxed bg-stone-50/50">
+                        We would love for you to be fully present with us during our ceremony, so we have opted for an <strong>unplugged service</strong>. We kindly ask that you keep all phones and cameras tucked away until we are officially married! You are more than welcome to take as many photos as you like during the reception and evening party.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden transition-all duration-300" id="faq-card-4">
+                    <button onclick="toggleFAQ(4)" class="w-full text-left p-6 font-semibold text-stone-800 flex items-center justify-between hover:bg-stone-50 transition-colors">
+                        <span class="text-base sm:text-lg">Is parking available onsite?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-gold-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-4" class="hidden border-t border-stone-100 p-6 text-stone-600 text-sm leading-relaxed bg-stone-50/50">
+                        Yes, there is plenty of complimentary, overnight-friendly parking directly at Rivervale Barn. Vehicles must be collected before 11:00 AM the following morning on Friday, March 26, 2027.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Guestbook / Well Wishes Section -->
+    <section class="py-16 bg-stone-100 border-t border-stone-200" id="guestbook">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="text-xs tracking-widest bg-gold-100 text-gold-700 font-bold px-3 py-1.5 rounded-full uppercase">Our Guestbook</span>
+            <h3 class="font-serif text-3xl text-emerald-800 mt-3 font-semibold">Leave a Note for Caitriona & Steven</h3>
+            <p class="text-sm text-stone-500 max-w-lg mx-auto mt-2">
+                We would love for you to leave a well wish, a piece of advice, or a lovely note as we embark on this exciting journey together.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-10 text-left">
+                <!-- Add Note Form -->
+                <div class="md:col-span-5 bg-white rounded-3xl p-6 border border-stone-200/60 shadow-sm">
+                    <h4 class="font-serif text-lg text-emerald-800 font-semibold mb-4">Add your message</h4>
+                    <form id="guestbook-form" onsubmit="handleGuestbookSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="guestbook-name" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Your Name(s)</label>
+                            <input type="text" id="guestbook-name" required class="w-full px-4 py-2.5 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent text-sm" placeholder="e.g. The Millers">
+                        </div>
+                        <div>
+                            <label for="guestbook-message" class="block text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Message</label>
+                            <textarea id="guestbook-message" rows="4" required class="w-full px-4 py-2.5 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-800 focus:border-transparent text-sm" placeholder="Write your warm wishes here..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-3 px-4 rounded-xl text-xs tracking-wider transition-all shadow hover:-translate-y-0.5">
+                            POST MESSAGE <i class="fa-regular fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Notes Feed -->
+                <div class="md:col-span-7 flex flex-col justify-between">
+                    <div class="bg-white rounded-3xl p-6 border border-stone-200/60 shadow-sm h-full flex flex-col">
+                        <h4 class="font-serif text-lg text-emerald-800 font-semibold mb-4 border-b border-stone-100 pb-2">Guestbook Messages</h4>
+                        <div id="guestbook-feed" class="space-y-4 overflow-y-auto max-h-[320px] flex-grow pr-1">
+                            <!-- Filled dynamically by JavaScript -->
+                        </div>
+                        <div id="empty-guestbook-msg" class="hidden text-center py-12 text-stone-400 text-sm">
+                            No wishes left yet. Be the first to leave one!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-emerald-950 text-stone-300 py-16 border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-6">
+            <h2 class="font-serif text-3xl font-normal tracking-wider text-white">Caitriona <span class="text-gold-500">&</span> Steven</h2>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-500 font-bold">#CaitrionaAndSteven2027</p>
+            <div class="w-16 h-[1px] bg-stone-800 mx-auto"></div>
+            <p class="text-xs text-stone-500">Made with love • All rights reserved © 2027.</p>
+        </div>
+    </footer>
+
+    <!-- Honeymoon Fund Modal Component -->
+    <div id="honeymoon-modal" class="fixed inset-0 bg-stone-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden transition-opacity duration-300">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 max-w-md w-full relative border border-gold-200/50 shadow-2xl">
+            <button onclick="toggleModal('honeymoon-modal')" class="absolute top-6 right-6 text-stone-400 hover:text-stone-800 transition-colors" aria-label="Close modal">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="space-y-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-gold-50 text-gold-700 flex items-center justify-center mx-auto border border-gold-200">
+                    <i class="fa-solid fa-wallet text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-emerald-800 font-bold">Honeymoon Contribution</h3>
+                <p class="text-stone-500 text-sm leading-relaxed">
+                    If you would like to contribute towards our honeymoon experiences in Tokyo & Osaka, please find our digital bank transfer details below:
+                </p>
+
+                <!-- Bank Details Display Block -->
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-2xl text-left space-y-3 relative text-sm shadow-inner">
+                    <p class="flex justify-between border-b border-stone-200 pb-2"><strong class="text-stone-500">Bank:</strong> <span class="text-stone-800 font-semibold">Coutts & Co. London</span></p>
+                    <p class="flex justify-between border-b border-stone-200 pb-2"><strong class="text-stone-500">Account Name:</strong> <span class="text-stone-800 font-semibold">Steven J. Miller</span></p>
+                    <p class="flex justify-between border-b border-stone-200 pb-2"><strong class="text-stone-500">Account No:</strong> <span class="text-stone-800 font-semibold">90124451</span></p>
+                    <p class="flex justify-between"><strong class="text-stone-500">Sort Code:</strong> <span class="text-stone-800 font-semibold">18-00-02</span></p>
+                </div>
+                
+                <p class="text-[11px] text-stone-400">Please append reference: <strong class="text-emerald-800">Wedding - [Your Name]</strong></p>
+
+                <div class="pt-2">
+                    <button onclick="toggleModal('honeymoon-modal')" class="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-3 px-8 rounded-full text-xs tracking-wider w-full transition-colors">
+                        DONE & CLOSE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Floating Notification Block -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-emerald-800 border border-gold-200/10 text-white py-3 px-5 rounded-xl shadow-2xl flex items-center gap-3 translate-y-24 transition-transform duration-300 pointer-events-none">
+        <i class="fa-solid fa-check-circle text-gold-500"></i>
+        <span id="toast-message" class="text-xs font-semibold tracking-wide">Copied details successfully!</span>
+    </div>
+
+    <!-- Core App Scripts -->
+    <script>
+        // Custom App Mock Data for testing the RSVPs silently
+        let defaultRSVPs = [
+            { name: "Eleanor Vance", email: "e.vance@example.com", attending: true, meal: "Beef", song: "Perfect - Ed Sheeran", diet: "None" },
+            { name: "Arthur Pendelton", email: "arthur@example.com", attending: true, meal: "Vegan", song: "Dancing Queen - ABBA", diet: "Nut Allergy" }
+        ];
+
+        // Sample guestbook content to initialize screen beautifully
+        let defaultWishes = [
+            { name: "Example 1", message: "We are so incredibly happy for both of you. Can't wait to see you shine on your big day!", date: "June 24, 2026" },
+            { name: "Example 2", message: "The countdown is officially on! So honored to be standing by your side Caitriona. Best couple ever!", date: "June 23, 2026" }
+        ];
+
+        // Core Initialize logic on Load
+        window.onload = function() {
+            // Load RSVPs from localStorage if available
+            const stored = localStorage.getItem("wedding_rsvps");
+            if (stored) {
+                try {
+                    window.rsvpsList = JSON.parse(stored);
+                } catch(e) {
+                    window.rsvpsList = defaultRSVPs;
+                }
+            } else {
+                window.rsvpsList = defaultRSVPs;
+                localStorage.setItem("wedding_rsvps", JSON.stringify(defaultRSVPs));
+            }
+
+            // Load Guestbook wishes from localStorage
+            const storedWishes = localStorage.getItem("wedding_wishes");
+            if (storedWishes) {
+                try {
+                    window.wishesList = JSON.parse(storedWishes);
+                    // Automatic fallback clear to update old mock names instantly on refresh
+                    if (window.wishesList.length > 0 && (window.wishesList[0].name.includes("Sarah") || window.wishesList[0].name.includes("Jessica"))) {
+                        window.wishesList = defaultWishes;
+                        localStorage.setItem("wedding_wishes", JSON.stringify(defaultWishes));
+                    }
+                } catch(e) {
+                    window.wishesList = defaultWishes;
+                }
+            } else {
+                window.wishesList = defaultWishes;
+                localStorage.setItem("wedding_wishes", JSON.stringify(defaultWishes));
+            }
+
+            renderGuestbook();
+            startCountdownTimer();
+        }
+
+        // Active RSVP Selected State Variables
+        let selectedAttendanceType = null;
+        let currentStep = 1;
+
+        // Navigation Toggle (Mobile Drawer)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('animate-fade-in');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('animate-fade-in');
+            }
+        }
+
+        // Event listener for Mobile Menu Toggle button
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Copy Address utility
+        function copyToClipboard(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            showToast("Copied address details to clipboard!");
+        }
+
+        // Custom Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-message");
+            toastMsg.innerText = message;
+            toast.classList.remove("translate-y-24");
+            
+            setTimeout(() => {
+                toast.classList.add("translate-y-24");
+            }, 3000);
+        }
+
+        // Interactive Modals Toggle System
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // FAQ Collapsible Accordion Actions
+        function toggleFAQ(itemId) {
+            const content = document.getElementById(`faq-content-${itemId}`);
+            const icon = document.getElementById(`faq-icon-${itemId}`);
+            const card = document.getElementById(`faq-card-${itemId}`);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+                card.classList.add('border-emerald-800/60', 'ring-1', 'ring-emerald-800/20');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+                card.classList.remove('border-emerald-800/60', 'ring-1', 'ring-emerald-800/20');
+            }
+        }
+
+        // Countdown Timer Engine targeting March 25, 2027
+        function startCountdownTimer() {
+            const targetDate = new Date("March 25, 2027 13:30:00").getTime();
+
+            function update() {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference <= 0) {
+                    clearInterval(interval);
+                    document.getElementById("countdown-days").innerText = "00";
+                    document.getElementById("countdown-hours").innerText = "00";
+                    document.getElementById("countdown-minutes").innerText = "00";
+                    document.getElementById("countdown-seconds").innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("countdown-days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("countdown-hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("countdown-minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("countdown-seconds").innerText = seconds.toString().padStart(2, '0');
+            }
+
+            update();
+            const interval = setInterval(update, 1000);
+        }
+
+        // RSVP Selection Visual Updates
+        function selectAttendance(type) {
+            selectedAttendanceType = type;
+            
+            const attendingLabel = document.getElementById("attendance-attending-label");
+            const decliningLabel = document.getElementById("attendance-declining-label");
+            
+            const iconAttending = document.getElementById("icon-attending");
+            const iconDeclining = document.getElementById("icon-declining");
+
+            if (type === 'attending') {
+                attendingLabel.classList.add("border-emerald-800", "bg-emerald-50/50");
+                decliningLabel.classList.remove("border-emerald-800", "bg-emerald-50/50");
+                
+                iconAttending.classList.replace("fa-regular", "fa-solid");
+                iconAttending.classList.replace("text-stone-400", "text-emerald-800");
+                
+                iconDeclining.classList.replace("fa-solid", "fa-regular");
+                iconDeclining.classList.replace("text-emerald-800", "text-stone-400");
+            } else {
+                decliningLabel.classList.add("border-emerald-800", "bg-emerald-50/50");
+                attendingLabel.classList.remove("border-emerald-800", "bg-emerald-50/50");
+                
+                iconDeclining.classList.replace("fa-regular", "fa-solid");
+                iconDeclining.classList.replace("text-stone-400", "text-emerald-800");
+                
+                iconAttending.classList.replace("fa-solid", "fa-regular");
+                iconAttending.classList.replace("text-emerald-800", "text-stone-400");
+            }
+        }
+
+        // RSVP Form Wizard navigation
+        function goToStep(step) {
+            if (step === 2) {
+                // Input validation
+                const firstName = document.getElementById("first-name").value.trim();
+                const lastName = document.getElementById("last-name").value.trim();
+                const email = document.getElementById("email-address").value.trim();
+
+                if (!firstName || !lastName || !email) {
+                    showToast("Please enter your name and email address first.");
+                    return;
+                }
+                if (!selectedAttendanceType) {
+                    showToast("Please select your attendance choice.");
+                    return;
+                }
+
+                const prefSection = document.getElementById("attending-preferences");
+                const declineNotice = document.getElementById("declining-notice");
+                const mealChoice = document.getElementById("meal-choice");
+
+                if (selectedAttendanceType === "declining") {
+                    prefSection.classList.add("hidden");
+                    declineNotice.classList.remove("hidden");
+                    mealChoice.removeAttribute("required");
+                } else {
+                    prefSection.classList.remove("hidden");
+                    declineNotice.classList.add("hidden");
+                    mealChoice.setAttribute("required", "required");
+                }
+            }
+
+            // Toggle Panel Visibility
+            document.getElementById(`step-panel-${currentStep}`).classList.add("hidden");
+            document.getElementById(`step-panel-${step}`).classList.remove("hidden");
+
+            // Update Steps Dot Style
+            document.getElementById(`step-dot-${currentStep}`).classList.replace("bg-emerald-800", "bg-stone-100");
+            document.getElementById(`step-dot-${currentStep}`).classList.replace("text-white", "text-stone-500");
+            
+            document.getElementById(`step-dot-${step}`).classList.replace("bg-stone-100", "bg-emerald-800");
+            document.getElementById(`step-dot-${step}`).classList.replace("text-stone-500", "text-white");
+
+            currentStep = step;
+        }
+
+        // RSVP Submit Logic
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById("first-name").value.trim();
+            const lastName = document.getElementById("last-name").value.trim();
+            const email = document.getElementById("email-address").value.trim();
+            const song = document.getElementById("song-request").value.trim() || "—";
+            const dietary = document.getElementById("dietary-needs").value.trim() || "—";
+            
+            let mealText = "—";
+            if (selectedAttendanceType === "attending") {
+                const mealSelect = document.getElementById("meal-choice");
+                mealText = mealSelect.options[mealSelect.selectedIndex].text.split(" served")[0];
+            }
+
+            const submission = {
+                name: `${firstName} ${lastName}`,
+                email: email,
+                attending: selectedAttendanceType === 'attending',
+                meal: mealText,
+                song: song,
+                diet: dietary
+            };
+
+            window.rsvpsList.push(submission);
+            localStorage.setItem("wedding_rsvps", JSON.stringify(window.rsvpsList));
+
+            document.getElementById("rsvp-confirm-name").innerText = firstName;
+            document.getElementById("rsvp-confirm-email").innerText = email;
+            
+            const rsvpReceiptText = document.getElementById("receipt-attendance");
+            const mealContainer = document.getElementById("receipt-meal-container");
+
+            if (selectedAttendanceType === "attending") {
+                rsvpReceiptText.innerText = "Joyfully Accepting";
+                mealContainer.classList.remove("hidden");
+                document.getElementById("receipt-meal").innerText = mealText;
+                document.getElementById("receipt-diet").innerText = dietary;
+            } else {
+                rsvpReceiptText.innerText = "Regretfully Declining";
+                mealContainer.classList.add("hidden");
+            }
+
+            showToast("RSVP Submitted Successfully!");
+            goToStep(3);
+        }
+
+        // Guestbook Submit Logic
+        function handleGuestbookSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("guestbook-name");
+            const msgInput = document.getElementById("guestbook-message");
+            
+            const newWish = {
+                name: nameInput.value.trim(),
+                message: msgInput.value.trim(),
+                date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+            };
+
+            window.wishesList.unshift(newWish);
+            localStorage.setItem("wedding_wishes", JSON.stringify(window.wishesList));
+            
+            renderGuestbook();
+            nameInput.value = "";
+            msgInput.value = "";
+            
+            showToast("Wish posted to guestbook!");
+        }
+
+        // Render guestbook feed
+        function renderGuestbook() {
+            const feed = document.getElementById("guestbook-feed");
+            const emptyMsg = document.getElementById("empty-guestbook-msg");
+            feed.innerHTML = "";
+
+            if (!window.wishesList || window.wishesList.length === 0) {
+                emptyMsg.classList.remove("hidden");
+                return;
+            }
+
+            emptyMsg.classList.add("hidden");
+
+            window.wishesList.forEach((wish) => {
+                const card = document.createElement("div");
+                card.className = "p-4 bg-stone-50 border border-stone-200/60 rounded-2xl space-y-2 animate-fade-in";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-serif font-bold text-emerald-800 text-sm">${wish.name}</span>
+                        <span class="text-[10px] text-stone-400 font-semibold">${wish.date}</span>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed italic">"${wish.message}"</p>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        // Reset RSVP Wizard back to step 1
+        function resetRSVPForm() {
+            document.getElementById("rsvp-wizard").reset();
+            selectedAttendanceType = null;
+            
+            document.getElementById("attendance-attending-label").classList.remove("border-emerald-800", "bg-emerald-50/50");
+            document.getElementById("attendance-declining-label").classList.remove("border-emerald-800", "bg-emerald-50/50");
+            
+            document.getElementById("icon-attending").classList.replace("fa-solid", "fa-regular");
+            document.getElementById("icon-attending").classList.replace("text-emerald-800", "text-stone-400");
+            
+            document.getElementById("icon-declining").classList.replace("fa-solid", "fa-regular");
+            document.getElementById("icon-declining").classList.replace("text-emerald-800", "text-stone-400");
+
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
